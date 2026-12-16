@@ -1,0 +1,190 @@
+/* Base design tokens, v2. The look follows significa.co: an off-white page with white
+   panels, near-black ink, big bold headlines, 16px-radius controls, thin 1.2px icons,
+   one yellow accent for focus and selection, calm 150ms motion.
+   App mechanics (tab bar, sheets, density) still follow Vercel Geist and Linear.
+   Copy this file into a new project as-is, then add project tokens below it.
+
+   Font: Inter Tight for everything, numbers included (tabular figures, so digits line up).
+   Significa's own font is private; Inter Tight is the closest free match.
+   A mono font is only for code blocks, never for numbers, times or IDs.
+   - <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+   - npm i @fontsource-variable/inter-tight
+   - a single-file build: inline the woff2 files as data: URIs  */
+
+:root {
+  --font-sans: "Inter Tight", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;   /* code blocks only */
+
+  /* type scale: weight size/line-height. Tracking is almost flat: -0.005em on headings. */
+  --t-hero: 700 clamp(36px, 4.2vw + 18px, 72px)/1.12 var(--font-sans);   /* website hero only */
+  --t-display: 600 clamp(30px, 2.1vw + 21px, 48px)/1.12 var(--font-sans); /* section headlines; the main number */
+  --t-title: 600 32px/38px var(--font-sans);     /* screen titles on large layouts */
+  --t-h1: 600 24px/30px var(--font-sans);
+  --t-h2: 600 20px/26px var(--font-sans);
+  --t-h3: 600 18px/24px var(--font-sans);
+  --t-lead: 400 clamp(20px, 0.6vw + 17px, 24px)/1.4 var(--font-sans);   /* intro paragraph, in --fg-2 */
+  --t-body: 400 16px/24px var(--font-sans);      /* phone body */
+  --t-ui: 500 15px/20px var(--font-sans);        /* buttons, nav, list rows */
+  --t-small: 400 14px/20px var(--font-sans);
+  --t-caption: 400 12px/16px var(--font-sans);   /* smallest text allowed */
+  --t-label: 500 12px/16px var(--font-sans);     /* uppercase meta labels, +0.05em */
+  --track-head: -0.005em;
+  --track-label: 0.05em;
+
+  /* surfaces: off-white page, white panels, light grey offset */
+  --bg: #f7f7f7;
+  --bg-subtle: #ffffff;           /* panels, groups, cards */
+  --bg-hover: #ededed;            /* offset: inputs, chips, hover */
+  --bg-active: #e3e3e3;
+  --bg-elevated: #ffffff;         /* sheets, menus, dialogs */
+  --border: rgba(0, 0, 0, 0.07);  /* ≈ #e8e8e8 on the page */
+  --border-strong: rgba(0, 0, 0, 0.18);
+  --overlay: rgba(0, 0, 0, 0.32);
+
+  /* text */
+  --fg: #171717;
+  --fg-2: #6f6f71;                /* secondary text and the grey half of two-tone headlines */
+  --fg-3: #7c7c7f;                /* captions and meta only */
+  --fg-4: #c5c5c8;                /* decoration: placeholder icons, disabled. Never body text. */
+  --fg-inverse: #ffffff;
+  --btn-primary-hover: #2e2e2e;
+
+  /* the one accent: yellow. Focus, selection, active borders, a highlight.
+     Never text on the light page (it fails contrast), never decoration. */
+  --accent: #ffd426;
+  --accent-ink: #171717;          /* text on a yellow fill */
+  --accent-soft: rgba(255, 212, 38, 0.22);
+  --accent-text: #0055ff;         /* links in running text */
+  --selection-bg: #171717;
+  --selection-fg: #ffffff;
+  --focus: 0 0 0 2px var(--fg), 0 0 0 6px #fde27a;   /* dark ring for contrast + yellow halo */
+
+  /* status */
+  --red: #dc1c32;
+  --red-soft: rgba(220, 28, 50, 0.08);
+  --green: #08836a;
+  --green-soft: rgba(8, 131, 106, 0.09);
+  --amber-text: #8a5a00;
+  --amber-soft: rgba(255, 212, 38, 0.22);
+
+  /* categorical data colours. One meaning per colour, fixed for the whole app. */
+  --data-0: #d4d4d4;
+  --data-1: #f5a524;
+  --data-2: #8e4ec6;
+  --data-3: #0055ff;
+  --data-4: #e93d82;
+  --data-5: #12a594;
+  --data-6: #e5484d;
+  --data-7: #45a557;
+
+  /* soft case colours: one calm colour behind each case's screens (websites only) */
+  --case-sand: #e7e2da;
+  --case-sage: #dfe6d8;
+  --case-sky: #dbe4ef;
+  --case-blush: #f0dcd6;
+  --case-lilac: #e3def0;
+
+  /* borders are 1px rings or hairlines; shadows only on floating layers */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-border: 0 0 0 1px var(--border);
+  --shadow-menu: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 8px -4px rgba(0, 0, 0, 0.05), 0 16px 32px -8px rgba(0, 0, 0, 0.08);
+  --shadow-modal: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 8px 16px -4px rgba(0, 0, 0, 0.05), 0 32px 48px -12px rgba(0, 0, 0, 0.12);
+
+  /* radii: 8 small controls, 12 inputs/thumbnails, 16 buttons/cards, 20 media/sheets, 999 pills */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* spacing: 4px grid, plus the big website steps */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px;
+  --s-12: 48px; --s-16: 64px; --s-24: 96px; --s-32: 128px;
+  --gutter: 16px;                 /* phone side padding in apps; websites use 20px, 48px on desktop */
+  --wrap: 1440px;                 /* website max width incl. gutters */
+
+  /* control sizes */
+  --h-sm: 32px;                   /* desktop toolbar only */
+  --h-md: 40px;                   /* desktop default */
+  --h-lg: 44px;                   /* every touch control; website buttons */
+  --h-xl: 52px;                   /* primary CTA in a sheet */
+  --tap: 44px;                    /* minimum touch target */
+  --tabbar-h: 56px;               /* + safe-area-inset-bottom */
+  --header-h: 72px;               /* website header on desktop; 64 on phone */
+
+  /* safe areas (need viewport-fit=cover) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* motion */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);              /* standard: hovers, fades, colour */
+  --ease-out: cubic-bezier(0.2, 1, 0.2, 1);          /* sheets, reveals, image zoom */
+  --ease-swift: cubic-bezier(0.175, 0.885, 0.32, 1.1); /* small pops */
+  --t-fast: 150ms;
+  --t-med: 250ms;
+  --t-sheet: 320ms;
+  --t-reveal: 500ms;              /* headline word reveal, per word */
+  --t-media: 800ms;               /* image zoom on card hover */
+
+  --z-tabbar: 20; --z-sheet: 40; --z-toast: 60;
+}
+
+/* dark: same names, re-valued. Guarded so a manual [data-theme] toggle wins. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #171717; --bg-subtle: #1f1f1f; --bg-hover: #262626; --bg-active: #2e2e2e; --bg-elevated: #1f1f1f;
+    --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.22); --overlay: rgba(0, 0, 0, 0.6);
+    --fg: #ededed; --fg-2: #9e9ea1; --fg-3: #8a8a8d; --fg-4: #4f4f52; --fg-inverse: #171717; --btn-primary-hover: #d4d4d4;
+    --accent: #ffd426; --accent-ink: #171717; --accent-soft: rgba(255, 212, 38, 0.14); --accent-text: #ffd426;
+    --selection-bg: #ffd426; --selection-fg: #171717;
+    --focus: 0 0 0 2px var(--bg), 0 0 0 4px #ffd426;
+    --red: #f2555a; --red-soft: rgba(242, 85, 90, 0.12); --green: #1fb592; --green-soft: rgba(31, 181, 146, 0.12);
+    --amber-text: #ffd426; --amber-soft: rgba(255, 212, 38, 0.12);
+    --data-0: #3d3d3d; --data-1: #ffb224; --data-2: #9e6ad9; --data-3: #3d7dff; --data-4: #f0598f; --data-5: #1fb5a3; --data-6: #ff6166; --data-7: #62c073;
+    --case-sand: #2b2824; --case-sage: #252a22; --case-sky: #222832; --case-blush: #2e2523; --case-lilac: #27242f;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3); --shadow-border: 0 0 0 1px var(--border);
+    --shadow-menu: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 32px -8px rgba(0, 0, 0, 0.6);
+    --shadow-modal: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #171717; --bg-subtle: #1f1f1f; --bg-hover: #262626; --bg-active: #2e2e2e; --bg-elevated: #1f1f1f;
+  --border: rgba(255, 255, 255, 0.08); --border-strong: rgba(255, 255, 255, 0.22); --overlay: rgba(0, 0, 0, 0.6);
+  --fg: #ededed; --fg-2: #9e9ea1; --fg-3: #8a8a8d; --fg-4: #4f4f52; --fg-inverse: #171717; --btn-primary-hover: #d4d4d4;
+  --accent: #ffd426; --accent-ink: #171717; --accent-soft: rgba(255, 212, 38, 0.14); --accent-text: #ffd426;
+  --selection-bg: #ffd426; --selection-fg: #171717;
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px #ffd426;
+  --red: #f2555a; --red-soft: rgba(242, 85, 90, 0.12); --green: #1fb592; --green-soft: rgba(31, 181, 146, 0.12);
+  --amber-text: #ffd426; --amber-soft: rgba(255, 212, 38, 0.12);
+  --data-0: #3d3d3d; --data-1: #ffb224; --data-2: #9e6ad9; --data-3: #3d7dff; --data-4: #f0598f; --data-5: #1fb5a3; --data-6: #ff6166; --data-7: #62c073;
+  --case-sand: #2b2824; --case-sage: #252a22; --case-sky: #222832; --case-blush: #2e2523; --case-lilac: #27242f;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3); --shadow-border: 0 0 0 1px var(--border);
+  --shadow-menu: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 32px -8px rgba(0, 0, 0, 0.6);
+  --shadow-modal: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 48px -12px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+/* base: the rules every page gets */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: var(--t-body); font-feature-settings: "tnum" 1;  /* tabular numbers everywhere */
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+h1, h2, h3, h4 { letter-spacing: var(--track-head); text-wrap: balance; }
+::selection { background: var(--selection-bg); color: var(--selection-fg); }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }                    /* component display rules must not beat hidden */
+*, *::before, *::after { box-sizing: border-box; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+/* fields: a quiet ink border on focus, no yellow */
+input:focus-visible, textarea:focus-visible, select:focus-visible, input:focus, textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--fg); }
+.switch:focus-visible { box-shadow: var(--focus); }
+@media (pointer: coarse) { input, select, textarea { font-size: 16px; } }   /* stops iOS zoom-on-focus */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
